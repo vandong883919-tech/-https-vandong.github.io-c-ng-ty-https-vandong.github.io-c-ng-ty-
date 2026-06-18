@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch Làm Việc</title>
+    <style>
+        body { font-family: sans-serif; padding: 15px; background: #f8f9fa; text-align: center; }
+        .box { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        input { width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #ddd; border-radius: 10px; box-sizing: border-box; font-size: 1.1rem; }
+        button { width: 100%; padding: 15px; margin: 8px 0; border: none; border-radius: 10px; color: white; font-size: 1.2rem; cursor: pointer; }
+        .main-btn { background: #007bff; }
+        .sang-btn { background: #fd7e14; }
+        .ca-btn { background: #6c757d; }
+        .result { text-align: left; margin-top: 20px; padding: 10px; border-left: 5px solid #007bff; background: #e9ecef; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <div id="step1">
+        <h3>Ai đi làm?</h3>
+        <input type="text" id="user" placeholder="Ví dụ: Ba">
+        <button class="main-btn" onclick="next(1)">Tiếp tục</button>
+    </div>
+
+    <div id="step2" style="display:none;">
+        <h3>Tên công ty?</h3>
+        <input type="text" id="comp" placeholder="Ví dụ: Samsung Bình Dương">
+        <button class="main-btn" onclick="next(2)">Xem lịch</button>
+    </div>
+
+    <div id="step3" style="display:none;">
+        <h3 id="info"></h3>
+        <button class="sang-btn" onclick="show('sang')">☀️ Lịch Sáng</button>
+        <button class="ca-btn" onclick="show('ca')">🌙 Lịch Theo Ca</button>
+        <div id="result" class="result" style="display:none;"></div>
+        <button onclick="location.reload()" style="background:#dc3545; margin-top:20px;">Làm lại</button>
+    </div>
+</div>
+
+<script>
+    // Dữ liệu mẫu - Bạn thêm bao nhiêu công ty vào đây cũng được
+    const data = {
+        "Ba": {
+            "Samsung Bình Dương": { sang: ["05:00 Dậy", "06:00 Đi"], ca: ["14:00 Vào", "22:00 Về"] },
+            "Vinamilk Bình Dương": { sang: ["05:30 Dậy", "06:30 Đi"], ca: ["13:00 Vào", "21:00 Về"] }
+        },
+        "Mẹ": {
+            "Pouyuen Long An": { sang: ["06:00 Dậy", "07:00 Đi"], ca: ["15:00 Vào", "23:00 Về"] },
+            "May Đồng Nai": { sang: ["05:00 Dậy", "06:00 Đi"], ca: ["14:00 Vào", "22:00 Về"] }
+        }
+    };
+
+    let u, c;
+    function next(s) {
+        if(s == 1) { u = document.getElementById('user').value; if(data[u]) { document.getElementById('step1').style.display = 'none'; document.getElementById('step2').style.display = 'block'; } else alert("Không tìm thấy người này"); }
+        else { c = document.getElementById('comp').value; if(data[u][c]) { document.getElementById('step2').style.display = 'none'; document.getElementById('step3').style.display = 'block'; document.getElementById('info').innerText = u + " - " + c; } else alert("Không tìm thấy công ty"); }
+    }
+    function show(t) { document.getElementById('result').style.display = 'block'; document.getElementById('result').innerHTML = data[u][c][t].map(i => `<div>✅ ${i}</div>`).join(''); }
+</script>
+</body>
+</html>
